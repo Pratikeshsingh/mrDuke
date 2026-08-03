@@ -54,6 +54,11 @@ const copy = {
     quoteKicker: 'WHY MR DUKE', quoteA: 'The warmest part', quoteB: 'of the North Sea.',
     quote: 'Confidence grows differently when you feel supported. We celebrate every attempt, every small breakthrough and every first wave.',
     quoteName: 'The Mr Duke promise', quoteRole: 'PROGRESS WITHOUT PRESSURE',
+    reviews: [
+      ['Confidence grows differently when you feel supported. We celebrate every attempt, every small breakthrough and every first wave.', 'The Mr Duke promise', 'PROGRESS WITHOUT PRESSURE', 'BRAND PROMISE'],
+      ['I arrived feeling nervous about the water and left wanting to book the next session. The guidance felt calm, personal and never rushed.', 'Sample testimonial', 'CONCEPT COPY · REPLACE BEFORE LAUNCH', 'PLACEHOLDER'],
+      ['The whole group felt included, even though everyone started at a different level. Clear coaching, good energy and a genuinely memorable day.', 'Sample testimonial', 'CONCEPT COPY · REPLACE BEFORE LAUNCH', 'PLACEHOLDER']
+    ],
     outreachKicker: 'BEYOND THE BREAK', outreachA: 'Making waves', outreachB: 'where they matter.',
     outreachText: 'Our community reaches beyond the shoreline. During the 2024 surf season, Mr Duke raised €1,500 toward a borehole in Mvuma, Zimbabwe, supporting access to water and sanitation. Clothes were collected for local children too—and this is only the beginning.',
     follow: 'Follow the journey',
@@ -123,6 +128,11 @@ const copy = {
     quoteKicker: 'WAAROM MR DUKE', quoteA: 'Het warmste deel', quoteB: 'van de Noordzee.',
     quote: 'Zelfvertrouwen groeit anders wanneer je je gesteund voelt. We vieren elke poging, elke kleine doorbraak en elke eerste golf.',
     quoteName: 'De belofte van Mr Duke', quoteRole: 'VOORUITGANG ZONDER DRUK',
+    reviews: [
+      ['Zelfvertrouwen groeit anders wanneer je je gesteund voelt. We vieren elke poging, elke kleine doorbraak en elke eerste golf.', 'De belofte van Mr Duke', 'VOORUITGANG ZONDER DRUK', 'MERKBELOFTE'],
+      ['Ik kwam onzeker over het water aan en ging weg met zin in de volgende sessie. De begeleiding voelde rustig, persoonlijk en nooit gehaast.', 'Voorbeeldtestimonial', 'CONCEPTTEKST · VERVANGEN VOOR LANCERING', 'PLACEHOLDER'],
+      ['De hele groep voelde zich betrokken, ook al begon iedereen op een ander niveau. Heldere coaching, goede energie en een dag om te onthouden.', 'Voorbeeldtestimonial', 'CONCEPTTEKST · VERVANGEN VOOR LANCERING', 'PLACEHOLDER']
+    ],
     outreachKicker: 'VOORBIJ DE BRANDING', outreachA: 'Golven maken', outreachB: 'waar het telt.',
     outreachText: 'Onze community reikt verder dan de kust. Tijdens het surfseizoen van 2024 haalde Mr Duke €1.500 op voor een waterput in Mvuma, Zimbabwe, voor water en sanitatie. Ook werd kleding ingezameld voor lokale kinderen—en dit is pas het begin.',
     follow: 'Volg de reis',
@@ -281,8 +291,20 @@ function Crew({ t }) {
 }
 
 function Promise({ t }) {
+  const trackRef = useRef(null);
+  const [active, setActive] = useState(0);
+  const move = direction => {
+    const track = trackRef.current;
+    track?.scrollBy({ left: direction * track.clientWidth, behavior: 'smooth' });
+  };
+  const updateActive = () => {
+    const track = trackRef.current;
+    if (track) setActive(Math.round(track.scrollLeft / track.clientWidth));
+  };
   return <section className="promise section navy"><div className="promise-grid"><SectionTitle kicker={t.quoteKicker} a={t.quoteA} b={t.quoteB} light/>
-    <div className="quote-card reveal"><div className="quote-mark">”</div><blockquote>{t.quote}</blockquote><div className="quote-author"><div><strong>{t.quoteName}</strong><span>{t.quoteRole}</span></div><div className="stars">★★★★★</div></div></div>
+    <div className="promise-carousel reveal"><div className="promise-track" ref={trackRef} onScroll={updateActive}>{t.reviews.map(([quote, name, role, label], index) => <article className="quote-card" key={`${name}-${index}`}>
+      <div className="quote-top"><div className="quote-mark">”</div><small>{label}</small></div><blockquote>{quote}</blockquote><div className="quote-author"><div><strong>{name}</strong><span>{role}</span></div><span className="review-count">{String(index + 1).padStart(2, '0')} / {String(t.reviews.length).padStart(2, '0')}</span></div>
+    </article>)}</div><div className="promise-controls"><div><button onClick={() => move(-1)} aria-label="Previous testimonial">←</button><button onClick={() => move(1)} aria-label="Next testimonial">→</button></div><div className="promise-dots">{t.reviews.map((_, index) => <button className={active === index ? 'active' : ''} onClick={() => trackRef.current?.scrollTo({ left: index * trackRef.current.clientWidth, behavior: 'smooth' })} aria-label={`Go to testimonial ${index + 1}`} key={index}/>)}</div></div></div>
   </div></section>;
 }
 
