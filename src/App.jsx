@@ -20,9 +20,16 @@ const copy = {
     storyText: 'Mr Duke is a mobile surf school built around one simple belief: surfing is for everyone. We create the space to build confidence, embrace a challenge and feel the unforgettable rush of riding a wave.',
     storyText2: 'Our experienced instructors guide you at your pace, with professional technique, a relaxed atmosphere and safety at the heart of every session.',
     stats: [
-      ['01 / STANDARD', 'ISA', 'Certified coaching', 'Professional surf education with safety at its core.'],
-      ['02 / WELCOME', 'ALL', 'Every level belongs', 'From a brave first paddle to refining your technique.'],
-      ['03 / FEELING', '∞', 'Endless stoke', 'Confidence, community and memories that travel home.']
+      ['01', 'PROFESSIONAL STANDARD', 'Certified & prepared', 'ISA-aligned coaching, aquatic rescue knowledge and water safety at the heart of every session.'],
+      ['02', 'OPEN TO EVERYONE', 'Your level is welcome', 'A calm first paddle or focused technique work—the coaching meets you exactly where you are.'],
+      ['03', 'THE MR DUKE WAY', 'Progress without pressure', 'A relaxed surf atmosphere where confidence, connection and real enjoyment come first.']
+    ],
+    timelineKicker: 'OUR TIMELINE', timelineA: 'Built wave', timelineB: 'by wave.', timelineIntro: 'A story shaped by the ocean, professional care and a community that reaches beyond the beach.',
+    timeline: [
+      ['ORIGINS', 'A school without walls', 'Mr Duke grows from a love of the ocean into a mobile surf school, bringing personal coaching to the North Sea coast.'],
+      ['PROFESSIONAL STANDARDS', 'Safety before everything', 'ISA membership, aquatic rescue and water-safety qualifications shape every lesson in and out of the sea.'],
+      ['2024', 'Making waves beyond the beach', 'The community raises €1,500 toward a borehole in Mvuma, Zimbabwe, and collects clothes for local children.'],
+      ['TODAY', 'The next wave is yours', 'Mr Duke continues to welcome individuals, groups, schools and organisations into a supportive surf community.']
     ],
     lessonsKicker: 'LESSONS', lessonsA: 'Three ways', lessonsB: 'to catch it.',
     lessonsIntro: 'First time or refining your technique—we shape the session around you.',
@@ -82,9 +89,16 @@ const copy = {
     storyText: 'Mr Duke is een mobiele surfschool vanuit één overtuiging: surfen is voor iedereen. We geven je de ruimte om zelfvertrouwen op te bouwen, een uitdaging aan te gaan en de onvergetelijke kick van een golf te beleven.',
     storyText2: 'Onze ervaren instructeurs begeleiden je op jouw tempo, met professionele techniek, een ontspannen sfeer en veiligheid als basis van elke sessie.',
     stats: [
-      ['01 / STANDAARD', 'ISA', 'Gecertificeerde coaching', 'Professioneel surfonderwijs met veiligheid als basis.'],
-      ['02 / WELKOM', 'ALL', 'Elk niveau hoort erbij', 'Van een moedige eerste peddel tot het verfijnen van je techniek.'],
-      ['03 / GEVOEL', '∞', 'Eindeloze stoke', 'Zelfvertrouwen, community en herinneringen voor thuis.']
+      ['01', 'PROFESSIONELE STANDAARD', 'Gecertificeerd & voorbereid', 'ISA-gerichte coaching, reddingskennis en waterveiligheid vormen de basis van elke sessie.'],
+      ['02', 'OPEN VOOR IEDEREEN', 'Jouw niveau is welkom', 'Een rustige eerste peddel of gericht werken aan techniek—de coaching begint precies waar jij bent.'],
+      ['03', 'DE MR DUKE-MANIER', 'Vooruitgang zonder druk', 'Een ontspannen surfsfeer waarin zelfvertrouwen, verbinding en echt plezier vooropstaan.']
+    ],
+    timelineKicker: 'ONZE TIJDLIJN', timelineA: 'Golf voor golf', timelineB: 'opgebouwd.', timelineIntro: 'Een verhaal gevormd door de oceaan, professionele zorg en een community die verder reikt dan het strand.',
+    timeline: [
+      ['OORSPRONG', 'Een school zonder muren', 'Mr Duke groeit vanuit liefde voor de oceaan uit tot een mobiele surfschool met persoonlijke coaching aan de Noordzeekust.'],
+      ['PROFESSIONELE STANDAARD', 'Veiligheid boven alles', 'ISA-lidmaatschap en kwalificaties in redding en waterveiligheid bepalen elke les in en buiten zee.'],
+      ['2024', 'Golven maken voorbij het strand', 'De community haalt €1.500 op voor een waterput in Mvuma, Zimbabwe, en zamelt kleding in voor lokale kinderen.'],
+      ['VANDAAG', 'De volgende golf is van jou', 'Mr Duke verwelkomt individuen, groepen, scholen en organisaties in een ondersteunende surfcommunity.']
     ],
     lessonsKicker: 'LESSEN', lessonsA: 'Drie manieren', lessonsB: 'om hem te pakken.',
     lessonsIntro: 'Eerste keer of je techniek verfijnen—wij stemmen de sessie af op jou.',
@@ -200,8 +214,17 @@ function Story({ t }) {
     <SectionTitle kicker={t.storyKicker} a={t.storyA} b={t.storyB}/>
     <div className="story-copy reveal"><p className="lead">{t.storyText}</p><p>{t.storyText2}</p><a href="https://isasurf.org/" target="_blank" rel="noreferrer" className="text-link">International Surfing Association <ArrowRight/></a></div>
     <div className="story-image reveal"><img src="/images/into-water.webp" alt="Coach and young surfers entering the North Sea"/><span>Wijk aan Zee<br/>North Sea</span></div>
-    <div className="stats reveal">{t.stats.map(([tag, value, title, text]) => <div key={tag}><small>{tag}</small><strong>{value}</strong><h3>{title}</h3><p>{text}</p></div>)}</div>
+    <div className="stats reveal">{t.stats.map(([number, tag, title, text]) => <div key={number}><span className="stat-number">{number}</span><div className="stat-body"><small>{tag}</small><h3>{title}</h3><p>{text}</p></div><span className="stat-rule"/></div>)}</div>
   </div></section>;
+}
+
+function HistoryTimeline({ t }) {
+  return <section className="history section cream" id="timeline">
+    <div className="history-heading"><SectionTitle kicker={t.timelineKicker} a={t.timelineA} b={t.timelineB}/><p>{t.timelineIntro}</p></div>
+    <div className="history-rail">{t.timeline.map(([label, title, text], index) => <article className={`history-item ${index % 2 ? 'right' : 'left'} reveal`} key={label}>
+      <span className="history-node"/><div className="history-copy"><em>{label}</em><h3>{title}</h3><p>{text}</p></div>
+    </article>)}</div>
+  </section>;
 }
 
 function Lessons({ t, onSelect }) {
@@ -308,13 +331,21 @@ export default function App() {
   useEffect(() => { document.documentElement.dataset.theme = theme; document.documentElement.lang = lang; }, [theme, lang]);
   useEffect(() => {
     if (loading) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      gsap.set('.reveal, .section-title, .nav-wrap, .hero-photo img', { clearProps: 'all' });
+      return;
+    }
     const ctx = gsap.context(() => {
-      gsap.utils.toArray('.reveal').forEach(el => gsap.fromTo(el, { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 86%', once: true } }));
-      gsap.utils.toArray('.section-title').forEach(el => gsap.from(el, { y: 35, opacity: 0, duration: .9, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true } }));
+      gsap.from('.nav-wrap', { y: -24, duration: 1.1, ease: 'power4.out' });
+      gsap.fromTo('.hero-photo img', { scale: 1.06 }, { scale: 1, duration: 2.1, ease: 'power3.out' });
+      gsap.utils.toArray('.reveal:not(.lesson-card)').forEach(el => gsap.fromTo(el, { y: 64, opacity: 0 }, { y: 0, opacity: 1, duration: 1.15, ease: 'power4.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true } }));
+      gsap.utils.toArray('.lesson-grid').forEach(grid => gsap.fromTo(grid.children, { y: 70, opacity: 0, scale: .985 }, { y: 0, opacity: 1, scale: 1, duration: 1.15, stagger: .11, ease: 'power4.out', scrollTrigger: { trigger: grid, start: 'top 84%', once: true } }));
+      gsap.utils.toArray('.section-title').forEach(el => gsap.from(el, { y: 44, opacity: 0, duration: 1.05, ease: 'power4.out', scrollTrigger: { trigger: el, start: 'top 90%', once: true } }));
+      gsap.utils.toArray('.story-image img, .crew-photo>img, .outreach-photo img').forEach(img => gsap.fromTo(img, { scale: 1.075 }, { scale: 1, duration: 1.65, ease: 'power3.out', scrollTrigger: { trigger: img, start: 'top 87%', once: true } }));
     });
     return () => ctx.revert();
   }, [loading, lang]);
   return <><AnimatePresence>{loading && <Loader onDone={() => setLoading(false)}/>}</AnimatePresence>{!loading && <motion.main>
-    <Nav t={t} lang={lang} setLang={setLang} theme={theme} setTheme={setTheme}/><Hero t={t}/><Story t={t}/><Lessons t={t} onSelect={setLessonType}/><Journey t={t}/><Process t={t}/><Crew t={t}/><Promise t={t}/><Outreach t={t}/><Rates t={t}/><Faq t={t}/><Contact t={t} type={lessonType} setType={setLessonType}/><Footer t={t}/>
+    <Nav t={t} lang={lang} setLang={setLang} theme={theme} setTheme={setTheme}/><Hero t={t}/><Story t={t}/><HistoryTimeline t={t}/><Lessons t={t} onSelect={setLessonType}/><Journey t={t}/><Process t={t}/><Crew t={t}/><Promise t={t}/><Outreach t={t}/><Rates t={t}/><Faq t={t}/><Contact t={t} type={lessonType} setType={setLessonType}/><Footer t={t}/>
   </motion.main>}</>;
 }
